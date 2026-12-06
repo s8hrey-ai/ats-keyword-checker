@@ -1,0 +1,2 @@
+Job,Keywords found by program,Keywords in manual list,Same in both,Precision,Recall,F1-score,Extra (program only),Missed (manual only)
+Front Office Executive (unseen),26,21,19,0.73,0.9,0.81,"check, guests, members, opera, out, pms, requests","check-in, check-out"

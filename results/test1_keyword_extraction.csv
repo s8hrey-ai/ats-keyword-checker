@@ -1,0 +1,4 @@
+Job,Keywords found by program,Keywords in manual list,Same in both,Precision,Recall,F1-score,Extra (program only),Missed (manual only)
+Learning and Development Executive,18,19,18,1.0,0.95,0.97,-,facilitation
+Data Analyst,15,16,15,1.0,0.94,0.97,-,data cleaning
+AI Associate,27,27,26,0.96,0.96,0.96,ai models,generative ai
