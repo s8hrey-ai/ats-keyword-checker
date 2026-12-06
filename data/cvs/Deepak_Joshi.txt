@@ -1,0 +1,7 @@
+Deepak Joshi
+deepak.joshi@example.com | +91 90000 00011
+Summary: MIS executive who prepares business reports every week.
+Experience:
+- MIS Executive, Unity Distributors, 2 years: analysed sales data, prepared weekly MIS reports in Excel using VLOOKUP and pivot tables, built simple dashboards and shared trends with regional managers.
+Skills: Excel, MIS reporting, communication
+Education: BCom

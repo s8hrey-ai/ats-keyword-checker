@@ -1,0 +1,7 @@
+Meera Iyer
+meera.iyer@example.com | +91 90000 00001
+Summary: Learning and development specialist with 4 years of experience in corporate training.
+Experience:
+- L&D Specialist, Brightpath Services, 4 years: conducted training needs analysis with department heads, facilitated classroom and virtual training sessions, ran induction for new hires, managed the LMS and measured training effectiveness using the Kirkpatrick model. Prepared monthly training reports in Excel.
+Skills: training needs analysis, facilitation, LMS, Kirkpatrick, onboarding, Excel, PowerPoint, communication
+Education: MBA in Human Resources

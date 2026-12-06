@@ -1,0 +1,7 @@
+Priya Sharma
+priya.sharma@example.com | +91 90000 00008
+Summary: Data analyst who turns raw data into clear business insights.
+Experience:
+- Data Analyst, Quantiva Analytics, 3 years: wrote SQL queries on MySQL databases, cleaned data with Python pandas, built Power BI dashboards for the sales team and presented monthly trends to managers.
+Skills: SQL, Python, pandas, Power BI, Excel, statistics
+Education: BSc in Statistics

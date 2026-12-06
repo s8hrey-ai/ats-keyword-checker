@@ -1,0 +1,8 @@
+Kavya Rao
+kavya.rao@example.com | +91 90000 00020
+Summary: MCA graduate building practical AI projects.
+Experience:
+- AI Intern, NovaMind Labs, 6 months: cleaned datasets with Python and pandas, trained text classification models in scikit-learn and checked precision and recall. Built a Flask demo for a chatbot that used a large language model.
+Projects: Spam SMS detection with TF-IDF; resume screening with NLP.
+Skills: Python, scikit-learn, NLP, Flask, Git, prompt engineering
+Education: MCA (Master of Computer Applications)
