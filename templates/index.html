@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ATS Resume Keyword Checker</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #1a202c; margin: 0; }
+  header { background: #22543d; color: #fff; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; color: #c6f6d5; font-size: 14px; }
+  main { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; box-sizing: border-box; border: 1px solid #cbd5e0; border-radius: 6px;
+             padding: 10px; font-family: inherit; font-size: 13px; }
+  .row { display: flex; gap: 20px; }
+  .row > div { flex: 1; }
+  .examples { font-size: 13px; color: #4a5568; margin-bottom: 10px; }
+  .examples button { background: #f0fff4; color: #22543d; border: 1px solid #9ae6b4; border-radius: 14px;
+                     padding: 4px 12px; margin-left: 6px; cursor: pointer; font-size: 13px; }
+  .go { background: #2f855a; color: #fff; border: 0; border-radius: 6px; padding: 10px 26px;
+        font-size: 15px; cursor: pointer; margin-top: 12px; }
+  .msg { background: #fff5f5; color: #9b2c2c; padding: 10px 14px; border-radius: 6px; }
+  .score { display: flex; align-items: center; gap: 28px; }
+  .ring { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center;
+          justify-content: center; font-size: 30px; font-weight: 700; }
+  .score h2 { margin: 0 0 6px; }
+  .stats { display: flex; gap: 14px; margin-top: 10px; }
+  .stat { background: #f7fafc; border-radius: 8px; padding: 8px 14px; font-size: 13px; }
+  .stat b { font-size: 20px; display: block; }
+  .lists { display: flex; gap: 20px; }
+  .lists > div { flex: 1; }
+  .lists h3 { margin: 0 0 8px; font-size: 16px; }
+  .kw { display: inline-block; border-radius: 12px; padding: 4px 10px; margin: 3px; font-size: 13px; }
+  .found { background: #c6f6d5; color: #22543d; }
+  .similar { background: #fefcbf; color: #744210; }
+  .missing { background: #fed7d7; color: #822727; }
+  .high { font-weight: 700; }
+  .tag { font-size: 10px; background: rgba(0,0,0,.12); border-radius: 6px; padding: 1px 5px; margin-left: 4px; }
+  .note { font-size: 12px; color: #4a5568; margin-top: 8px; }
+  .add-box { background: #fff5f5; border: 1px dashed #fc8181; border-radius: 6px; padding: 10px;
+             font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ATS Resume Keyword Checker</h1>
+  <p>Paste a job description and your CV to see how many keywords match, your match %, and which keywords to add &nbsp;·&nbsp; <b>Version 3</b></p>
+</header>
+<main>
+<form method="post" id="f">
+  <div class="card">
+    <div class="examples">or try an example job description:
+      {% for title in examples %}
+        <button type="button" onclick="useExample({{ loop.index0 }})">{{ title }}</button>
+      {% endfor %}
+    </div>
+    <div class="row">
+      <div>
+        <label for="jd">1. Job description</label>
+        <textarea name="jd" id="jd" rows="13" placeholder="Paste the job description here">{{ jd_text }}</textarea>
+      </div>
+      <div>
+        <label for="cv">2. Your CV</label>
+        <textarea name="cv" id="cv" rows="13" placeholder="Paste your CV text here (open your CV in Word, Ctrl + A, Ctrl + C)">{{ cv_text }}</textarea>
+      </div>
+    </div>
+    <button class="go" type="submit">Check my CV</button>
+  </div>
+</form>
+
+{% if message %}<div class="card msg">{{ message }}</div>{% endif %}
+
+{% if result %}
+  {% set p = result.match_percent %}
+  {% set colour = '#2f855a' if p >= 75 else ('#d69e2e' if p >= 50 else ('#dd6b20' if p >= 30 else '#c53030')) %}
+  <div class="card score">
+    <div class="ring" style="border: 12px solid {{ colour }}; color: {{ colour }}">{{ p }}%</div>
+    <div>
+      <h2>{{ result.found }} of {{ result.total }} keywords matched</h2>
+      <div>{{ verdict }}</div>
+      <div class="stats">
+        <div class="stat"><b>{{ result.exact_count }}</b>exact match</div>
+        <div class="stat"><b>{{ result.similar_count }}</b>similar wording</div>
+        <div class="stat"><b>{{ result.missing_count }}</b>missing</div>
+        <div class="stat"><b>{{ result.high_found }} / {{ result.high_total }}</b>high-priority found</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card lists">
+    <div>
+      <h3>✅ Found in your CV</h3>
+      {% for k in result.exact %}<span class="kw found {% if k.priority == 'High' %}high{% endif %}">{{ k.keyword }}{% if k.priority == 'High' %}<span class="tag">HIGH</span>{% endif %}</span>{% else %}<i>none</i>{% endfor %}
+      <h3 style="margin-top:16px">🟡 Found in different words</h3>
+      {% for k in result.similar %}<span class="kw similar {% if k.priority == 'High' %}high{% endif %}" title="Your CV says: {{ k.cv_wording }}">{{ k.keyword }} ← "{{ k.cv_wording }}"{% if k.priority == 'High' %}<span class="tag">HIGH</span>{% endif %}</span>{% else %}<i>none</i>{% endfor %}
+      <div class="note">ATS software often looks for the exact words, so consider using the JD's wording.</div>
+    </div>
+    <div>
+      <h3>❌ Keywords to add</h3>
+      {% for k in result.missing %}<span class="kw missing {% if k.priority == 'High' %}high{% endif %}">{{ k.keyword }}{% if k.priority == 'High' %}<span class="tag">HIGH</span>{% endif %}</span>{% else %}<i>none, great!</i>{% endfor %}
+      {% if result.missing %}
+      <div class="add-box"><b>Copy this list:</b><br>{{ result.missing|map(attribute='keyword')|join(', ') }}</div>
+      {% endif %}
+      <div class="note">HIGH = the JD repeats it or lists it under Requirements. Add a keyword only if it is true for you, ideally inside a work-experience line.</div>
+    </div>
+  </div>
+{% endif %}
+</main>
+<script>
+  const EXAMPLES = {{ examples.values()|list|tojson }};
+  function useExample(i) { document.getElementById("jd").value = EXAMPLES[i]; }
+</script>
+</body>
+</html>
