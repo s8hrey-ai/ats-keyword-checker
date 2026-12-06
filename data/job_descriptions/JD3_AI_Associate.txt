@@ -1,0 +1,21 @@
+Job Title: AI Associate
+Industry: Technology and Consulting
+
+We are looking for an AI Associate to help build and test machine learning and generative AI solutions for business teams.
+
+Responsibilities:
+- Prepare and clean datasets using Python and pandas
+- Build and evaluate machine learning models with scikit-learn
+- Work with large language models (LLMs) and prompt engineering to automate tasks
+- Apply natural language processing (NLP) techniques such as text classification
+- Measure model performance using precision, recall and F1-score
+- Build simple web apps with Flask to demo AI models
+- Document work and share code using Git and GitHub
+- Present results to business stakeholders
+
+Requirements:
+- Graduate or postgraduate degree in computer applications, computer science or a related field
+- 0 to 2 years of experience in AI, machine learning or data science
+- Knowledge of Python, SQL and machine learning basics
+- Good communication and problem-solving skills
+Preferred fields: computer applications, computer science, data science

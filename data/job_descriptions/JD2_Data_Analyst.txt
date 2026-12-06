@@ -1,0 +1,17 @@
+Job Title: Data Analyst
+Industry: Technology and Business Services
+
+We are looking for a Data Analyst to turn business data into clear insights and reports.
+
+Responsibilities:
+- Write SQL queries to extract and combine data from databases
+- Clean and prepare data using Python (pandas) and Excel
+- Build dashboards and reports in Power BI or Tableau
+- Analyse trends and present findings to business teams
+- Use basic statistics to test ideas and explain results
+
+Requirements:
+- Graduate degree
+- 1 to 3 years of experience in data analysis, MIS or business analysis
+- Good communication and presentation skills
+Preferred fields: statistics, mathematics, computer science, engineering, economics
